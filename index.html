@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>منظّف البيانات المخفية — أداة مفتوحة المصدر</title>
+    <meta name="description" content="أداة مفتوحة المصدر تكشف البيانات المخفية في الصور ومستندات PDF وملفات Office ومقاطع الفيديو وتزيلها، وتعمل بالكامل على جهازك دون اتصال.">
+    <meta name="color-scheme" content="dark light">
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="vendor/tabler-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('mc-theme');
+                var lang = localStorage.getItem('mc-lang');
+                if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                if (!lang) lang = (navigator.language || '').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en';
+                document.documentElement.dataset.theme = theme;
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+    <svg width="0" height="0" class="sprite" aria-hidden="true"><defs>
+        <symbol id="file-pdf" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="9" fill="#D7261E"/><path d="M13.5 34.5C18 31 21.6 24.8 23.4 18.6c1.1-3.8.6-6.6-.9-6.6-2.1 0-1.9 4.6.7 9.6 2.6 5.1 7 9 11 10.4 2.6.9 3.7-.4 2-1.6-2.7-1.9-10.6-1.4-17 1.6-4.1 1.9-6.2 4.3-5 5 1.1.6 3.2-1.6 5.3-5.6" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="file-word" viewBox="0 0 48 48"><clipPath id="md-c-word"><rect x="12" y="5" width="33" height="38" rx="4"/></clipPath><g clip-path="url(#md-c-word)"><rect x="12" y="5" width="33" height="10" fill="#41A5EE"/><rect x="12" y="15" width="33" height="9.5" fill="#2B7CD3"/><rect x="12" y="24.5" width="33" height="9.5" fill="#185ABD"/><rect x="12" y="34" width="33" height="9" fill="#103F91"/></g><rect x="3" y="13" width="23" height="23" rx="3.5" fill="#185ABD"/><path d="M8.2 19.2l2.4 10.6 2.9-8 2.9 8 2.4-10.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="file-excel" viewBox="0 0 48 48"><clipPath id="md-c-excel"><rect x="12" y="5" width="33" height="38" rx="4"/></clipPath><g clip-path="url(#md-c-excel)"><rect x="12" y="5" width="16.5" height="19" fill="#21A366"/><rect x="28.5" y="5" width="16.5" height="19" fill="#33C481"/><rect x="12" y="24" width="16.5" height="19" fill="#107C41"/><rect x="28.5" y="24" width="16.5" height="19" fill="#185C37"/></g><rect x="3" y="13" width="23" height="23" rx="3.5" fill="#107C41"/><path d="M10 19.5l9 10M19 19.5l-9 10" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></symbol>
+        <symbol id="file-powerpoint" viewBox="0 0 48 48"><circle cx="27" cy="24" r="19" fill="#D35230"/><path d="M8 24a19 19 0 0 1 38 0Z" fill="#ED6C47"/><path d="M27 24V5a19 19 0 0 1 19 19Z" fill="#FF8F6B"/><rect x="3" y="13" width="23" height="23" rx="3.5" fill="#C43E1C"/><path d="M11.5 30V19h4.8a3.4 3.4 0 0 1 0 6.8h-4.8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="file-image" viewBox="0 0 48 48"><linearGradient id="md-g-image" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2BB0D9"/><stop offset="1" stop-color="#1769D6"/></linearGradient><rect x="4" y="4" width="40" height="40" rx="9" fill="url(#md-g-image)"/><circle cx="31" cy="16" r="4" fill="#FFD166"/><path d="M8 37l10-11 6 6.5 4-4.5 12 12v.5a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z" fill="#fff" fill-opacity=".92"/></symbol>
+        <symbol id="file-video" viewBox="0 0 48 48"><linearGradient id="md-g-video" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9B6CF5"/><stop offset="1" stop-color="#5B2CC9"/></linearGradient><rect x="4" y="4" width="40" height="40" rx="9" fill="url(#md-g-video)"/><path d="M19 15.5v17l14-8.5Z" fill="#fff"/><rect x="9" y="9" width="3" height="3" rx="1" fill="#fff" fill-opacity=".5"/><rect x="9" y="36" width="3" height="3" rx="1" fill="#fff" fill-opacity=".5"/><rect x="36" y="9" width="3" height="3" rx="1" fill="#fff" fill-opacity=".5"/><rect x="36" y="36" width="3" height="3" rx="1" fill="#fff" fill-opacity=".5"/></symbol>
+        <symbol id="file-file" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="9" style="fill:var(--muted)"/><path d="M17 12h9.5l6.5 6.5V34a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2Z" fill="#fff" fill-opacity=".92"/><path d="M26.5 12v5a1.5 1.5 0 0 0 1.5 1.5h5" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1.4"/></symbol>
+    </defs></svg>
+
+    <header class="topbar">
+        <div class="container topbar__inner">
+            <a class="brand" href="#top">
+                <span class="brand__logo"><i class="ti ti-shield-lock"></i></span>
+                <span data-i18n="page.brand"></span>
+            </a>
+            <div class="topbar__actions">
+                <button type="button" class="pill-btn" data-lang-toggle><i class="ti ti-language"></i><span data-i18n="page.switch_lang"></span></button>
+                <button type="button" class="icon-btn" data-theme-toggle data-i18n-label="page.theme"><i class="ti ti-sun icon-sun"></i><i class="ti ti-moon icon-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="container hero__inner">
+                <span class="hero__badge"><i class="ti ti-shield-check"></i><span data-i18n="page.hero_badge"></span></span>
+                <h1 class="hero__title">
+                    <span data-i18n="page.hero_title_before"></span>
+                    <span class="accent" data-i18n="page.hero_title_accent"></span><span data-i18n="page.hero_title_after"></span>
+                </h1>
+                <p class="hero__lead" data-i18n="page.hero_lead"></p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary btn--lg" href="#tool"><span data-i18n="page.hero_cta"></span><i class="ti ti-arrow-down"></i></a>
+                    <ul class="hero__points" data-points></ul>
+                </div>
+                <div class="hero__types" aria-hidden="true">
+                    <svg><use href="#file-image"/></svg>
+                    <svg><use href="#file-pdf"/></svg>
+                    <svg><use href="#file-word"/></svg>
+                    <svg><use href="#file-excel"/></svg>
+                    <svg><use href="#file-powerpoint"/></svg>
+                    <svg><use href="#file-video"/></svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="tool" id="tool">
+            <div class="container">
+                <div class="panel" data-cleaner>
+                    <div class="alert" role="note">
+                        <span class="alert__icon"><i class="ti ti-shield-lock"></i></span>
+                        <div class="alert__body">
+                            <p class="alert__title" data-i18n="ui.alert_title"></p>
+                            <p class="alert__text" data-i18n="ui.alert_body"></p>
+                        </div>
+                    </div>
+
+                    <label class="drop" data-drop>
+                        <input type="file" multiple class="sr-only" data-input accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.avif,.pdf,.docx,.xlsx,.pptx,.mp4,.mov,.m4v,image/*,video/*,application/pdf">
+                        <span class="drop__icon"><i class="ti ti-file-upload"></i></span>
+                        <span class="drop__title" data-drop-title></span>
+                        <span class="drop__hint" data-i18n="ui.drop_hint"></span>
+                        <span class="btn btn--primary drop__choose"><i class="ti ti-folder-open"></i><span data-i18n="ui.drop_choose"></span></span>
+                        <ul class="chips" data-formats></ul>
+                    </label>
+
+                    <ol class="steps" data-steps></ol>
+
+                    <div class="results" data-results hidden>
+                        <div class="bar" data-bar hidden>
+                            <div class="bar__info">
+                                <span class="bar__icon"><i class="ti ti-shield-check"></i></span>
+                                <div aria-live="polite">
+                                    <p class="bar__count" data-count></p>
+                                    <p class="bar__total" data-total></p>
+                                </div>
+                            </div>
+                            <div class="bar__actions">
+                                <button type="button" class="btn btn--primary" data-zip disabled><i class="ti ti-file-zip"></i><span data-i18n="ui.download_all"></span> <bdi dir="ltr" class="muted-ext">.zip</bdi></button>
+                                <button type="button" class="btn btn--ghost" data-clear><i class="ti ti-trash"></i><span data-i18n="ui.clear"></span></button>
+                            </div>
+                        </div>
+                        <ul class="files" data-list></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__inner">
+            <p><i class="ti ti-code"></i> <span data-i18n="page.footer_license"></span></p>
+            <p><span data-i18n="page.footer_made"></span> <a href="https://saeed.my" target="_blank" rel="noopener"><bdi dir="ltr">saeed.my</bdi></a></p>
+        </div>
+    </footer>
+
+    <template id="row-template">
+        <li class="file">
+            <div class="file__head">
+                <button type="button" class="file__toggle" data-toggle disabled aria-expanded="false">
+                    <span class="file__thumb">
+                        <svg class="file__icon" aria-hidden="true" data-icon><use href="#file-file"/></svg>
+                        <img data-thumb alt="" hidden>
+                        <span class="file__sweep" data-sweep></span>
+                    </span>
+                    <span class="file__info">
+                        <span class="file__name"><bdi data-name></bdi></span>
+                        <span class="file__meta" data-meta></span>
+                        <span class="badge badge--mobile" data-badge hidden></span>
+                    </span>
+                    <span class="badge badge--desktop" data-badge hidden></span>
+                    <i class="ti ti-chevron-down file__chevron" data-chevron hidden></i>
+                </button>
+                <button type="button" class="icon-btn" data-remove><i class="ti ti-x"></i></button>
+            </div>
+            <div class="file__working" data-working>
+                <div class="progress"><div class="progress__fill" data-fill></div></div>
+                <ol class="stages" data-stages></ol>
+            </div>
+            <div class="file__panel" data-panel hidden>
+                <p class="file__status" data-status aria-live="polite"><i class="ti" data-status-icon></i><span data-status-text></span></p>
+                <p class="file__mark" data-mark hidden><i class="ti ti-tag"></i><span data-mark-text></span></p>
+                <div class="group group--left" data-group="left" hidden>
+                    <p class="eyebrow"><i class="ti ti-alert-triangle"></i><span data-group-title></span></p>
+                    <ul class="findings" data-items></ul>
+                </div>
+                <div class="group" data-group="found" hidden>
+                    <p class="eyebrow"><i class="ti ti-eye-off"></i><span data-group-title></span></p>
+                    <ul class="findings" data-items></ul>
+                    <button type="button" class="link-btn" data-more hidden></button>
+                </div>
+                <div class="group" data-media hidden>
+                    <p class="eyebrow"><i class="ti ti-photo-search"></i><span data-media-title></span></p>
+                    <ul class="tiles" data-tiles></ul>
+                </div>
+                <div class="file__actions" data-actions hidden>
+                    <a class="btn btn--primary btn--lg" data-download><i class="ti ti-download"></i><span data-download-label></span></a>
+                </div>
+            </div>
+        </li>
+    </template>
+
+    <dialog class="dialog" data-preview aria-labelledby="preview-title">
+        <div class="dialog__head">
+            <span class="dialog__icon"><i class="ti" data-preview-icon></i></span>
+            <div class="dialog__heading">
+                <p id="preview-title" class="dialog__title" data-preview-title></p>
+                <p class="dialog__file"><bdi data-preview-file></bdi></p>
+            </div>
+            <button type="button" class="icon-btn" data-preview-close><i class="ti ti-x"></i></button>
+        </div>
+        <div class="dialog__body" data-preview-body></div>
+        <div class="dialog__foot">
+            <p class="hint"><i class="ti ti-info-circle"></i><span data-i18n="ui.preview_note"></span></p>
+            <div class="dialog__actions" data-preview-actions></div>
+        </div>
+    </dialog>
+
+    <script src="js/i18n.js"></script>
+    <script src="js/cleaner.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
